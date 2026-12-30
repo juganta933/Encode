@@ -14,7 +14,7 @@ function getPublicLogoUrl() {
     .map((s) => s.trim().replace(/\/+$/, ''))
     .filter((s) => s.startsWith('https://'));
   if (origins.length > 0) {
-    return `${origins[0]}/logo-dark.png`;
+    return `${origins[0]}/logo-dark.png?v=2`;
   }
   return null;
 }
