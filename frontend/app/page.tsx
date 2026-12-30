@@ -8,7 +8,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--paper)]/90 backdrop-blur-sm">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 min-h-14 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
           <Logo subtitle="Budget notebook" />
           <div className="flex items-center gap-2.5">
             <span className="inline-flex items-center rounded-[var(--radius-s)] bg-[var(--marker)]/60 px-2.5 py-1 text-xs font-medium text-[var(--ink)]">

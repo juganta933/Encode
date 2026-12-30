@@ -2,8 +2,8 @@ import Link from 'next/link';
 
 export function Logo({ subtitle }: { subtitle?: string }) {
   return (
-    <Link href="/" className="inline-flex items-center gap-3 group focus:outline-none">
-      <div className="w-9 h-9 rounded-[var(--radius-m)] border border-[var(--line)] bg-[var(--surface)] flex items-center justify-center group-hover:border-[var(--pencil)] transition">
+    <Link href="/" className="inline-flex items-center gap-2.5 sm:gap-3 group focus:outline-none min-w-0">
+      <div className="w-9 h-9 shrink-0 rounded-[var(--radius-m)] border border-[var(--line)] bg-[var(--surface)] flex items-center justify-center group-hover:border-[var(--pencil)] transition">
         <svg width="22" height="22" viewBox="0 0 100 100" fill="none" aria-hidden="true">
           <path
             d="M50 12 L80 48 L66 78 H34 L20 48 Z"
@@ -21,12 +21,12 @@ export function Logo({ subtitle }: { subtitle?: string }) {
           />
         </svg>
       </div>
-      <div>
-        <div className="font-serif font-semibold text-xl leading-none tracking-tight text-[var(--ink)] group-hover:text-[var(--pencil)] transition">
+      <div className="min-w-0">
+        <div className="font-serif font-semibold text-lg sm:text-xl leading-none tracking-tight text-[var(--ink)] group-hover:text-[var(--pencil)] transition whitespace-nowrap">
           Spend It Right
         </div>
         {subtitle && (
-          <div className="text-xs text-[var(--ink-soft)] mt-0.5">{subtitle}</div>
+          <div className="text-[11px] sm:text-xs text-[var(--ink-soft)] mt-0.5 truncate">{subtitle}</div>
         )}
       </div>
     </Link>

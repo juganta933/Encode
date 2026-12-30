@@ -237,7 +237,7 @@ export default function PlanPage() {
   return (
     <div className="min-h-screen pb-24 md:pb-12">
       <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--paper)]/90 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-14 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
           <Logo subtitle={`Plan · As of ${plan.as_of_date}`} />
 
           <div className="flex flex-wrap items-center gap-2">
