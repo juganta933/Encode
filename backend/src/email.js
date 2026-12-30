@@ -5,13 +5,18 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LOGO_PATH = path.resolve(__dirname, '../public/logo-dark.png');
 
-function getLogoDataUri() {
-  try {
-    const buf = fs.readFileSync(LOGO_PATH);
-    return `data:image/png;base64,${buf.toString('base64')}`;
-  } catch {
-    return null;
+function getPublicLogoUrl() {
+  if (process.env.PUBLIC_LOGO_URL?.trim()) {
+    return process.env.PUBLIC_LOGO_URL.trim();
   }
+  const origins = (process.env.CORS_ORIGIN || '')
+    .split(',')
+    .map((s) => s.trim().replace(/\/+$/, ''))
+    .filter((s) => s.startsWith('https://'));
+  if (origins.length > 0) {
+    return `${origins[0]}/logo-dark.png`;
+  }
+  return null;
 }
 
 export function isEmailConfigured() {
@@ -58,9 +63,9 @@ export async function sendApprovedPlanEmail({ to, plan }) {
     )
     .join('');
 
-  const logoUri = getLogoDataUri();
-  const logoCell = logoUri
-    ? `<td style="width:40px;height:40px;border-radius:8px;overflow:hidden;background:#171A21;vertical-align:middle;"><img src="${logoUri}" width="40" height="40" alt="Spend It Right" style="display:block;border-radius:8px;border:1px solid #2D323E;" /></td>`
+  const logoUrl = getPublicLogoUrl();
+  const logoCell = logoUrl
+    ? `<td style="width:40px;height:40px;border-radius:8px;overflow:hidden;background:#171A21;vertical-align:middle;"><img src="${logoUrl}" width="40" height="40" alt="Spend It Right" style="display:block;border-radius:8px;border:1px solid #2D323E;" /></td>`
     : `<td style="width:38px;height:38px;border-radius:8px;border:1px solid #3457D5;background:#1F232C;text-align:center;vertical-align:middle;font-family:Georgia,serif;font-size:20px;font-weight:700;color:#8AA2FF;">&#8377;</td>`;
 
   const html = `
