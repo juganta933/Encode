@@ -45,3 +45,6 @@ tzdata==2026.6
 uritemplate==4.2.0
 urllib3==2.8.1
 websockets==17.4
+
+fastapi
+uvicorn
