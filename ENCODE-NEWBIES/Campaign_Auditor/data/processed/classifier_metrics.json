@@ -1,0 +1,22 @@
+{
+  "precision_micro": 0.5451127819548872,
+  "recall_micro": 0.6502242152466368,
+  "f1_micro": 0.5930470347648262,
+  "f1_macro": 0.4526249665263205,
+  "n_train": 478,
+  "n_test": 120,
+  "labels": [
+    "Beauty",
+    "Education",
+    "Entertainment",
+    "Finance",
+    "Fitness",
+    "Gaming",
+    "Lifestyle",
+    "Other",
+    "Skincare",
+    "Technology",
+    "medical claims",
+    "misleading claims"
+  ]
+}

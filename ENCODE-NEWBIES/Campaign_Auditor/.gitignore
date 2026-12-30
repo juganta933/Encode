@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+data/raw/
+data/processed/*.parquet
+.env
+.DS_Store
+Thumbs.db
+posts.csv
+data/raw/

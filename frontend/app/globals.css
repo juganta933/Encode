@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #FAFBFC;
+  --surface: #F1F3F6;
+  --ink: #1D2430;
+  --ink-soft: #677083;
+  --line: #E1E5EC;
+  --pencil: #3457D5;
+  --marker: #FFE27A;
+  --radius-s: 4px;
+  --radius-m: 8px;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --paper: #171A21;
+  --surface: #1F232C;
+  --ink: #E8EBF2;
+  --ink-soft: #9AA3B5;
+  --line: #2D323E;
+  --pencil: #8AA2FF;
+  --marker: #6B5A12;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #171A21;
+    --surface: #1F232C;
+    --ink: #E8EBF2;
+    --ink-soft: #9AA3B5;
+    --line: #2D323E;
+    --pencil: #8AA2FF;
+    --marker: #6B5A12;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--paper);
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  input,
+  textarea,
+  [contenteditable='true'] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%233457D5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z'/%3E%3C/svg%3E") 2 22, text;
+  }
+
+  button,
+  a,
+  [role='button'],
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  .recharts-surface {
+    cursor: crosshair;
+  }
+}
+
+.sketch-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease;
+}
+
+.sketch-card-hover:hover {
+  border-color: var(--pencil);
+}
+
+.sketch-surface {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+}
+
+.hatched-unspent {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--line),
+    var(--line) 4px,
+    transparent 4px,
+    transparent 9px
+  );
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sketchbook drawing intro animations */
+.sketch-bg {
+  opacity: 0.35;
+  animation: sketch-drift 9s ease-in-out 3s infinite alternate;
+}
+
+.sketch-draw {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sketch-draw 3.8s ease-in-out var(--d, 0s) forwards;
+}
+
+.sketch-mark {
+  fill: var(--pencil);
+  fill-opacity: 0;
+  animation:
+    sketch-draw 3.5s ease-in-out var(--d, 0.8s) forwards,
+    sketch-ink 0.8s ease 4.0s forwards;
+}
+
+.sketch-copy {
+  opacity: 0;
+  animation: sketch-show 1s ease 3.6s forwards;
+}
+
+.sketch-copy:focus-within {
+  opacity: 1;
+  animation: none;
+}
+
+.sketch-seen .sketch-draw,
+.sketch-seen .sketch-mark,
+.sketch-seen .sketch-copy {
+  animation: none;
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+.sketch-seen .sketch-mark {
+  fill-opacity: 1;
+}
+
+@keyframes sketch-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sketch-ink {
+  to {
+    fill-opacity: 1;
+  }
+}
+
+@keyframes sketch-show {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sketch-drift {
+  to {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sketch-draw,
+  .sketch-mark,
+  .sketch-copy,
+  .sketch-bg {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .sketch-bg {
+    opacity: 0.35;
+  }
+  .sketch-mark {
+    fill-opacity: 1;
+  }
+}

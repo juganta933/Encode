@@ -1,0 +1,129 @@
+{
+  "model_version": "intel-q-4",
+  "schema_version": "1.0",
+  "algorithm": "lightgbm_quantile",
+  "feature_mode": "no_content",
+  "feature_names": [
+    "same_format_median_last20_vs_usual_log",
+    "same_format_median_last5_vs_usual_log",
+    "same_format_logmean_last10_vs_usual_log",
+    "same_format_median_smoothed_vs_usual_log",
+    "same_format_logmean_vs_usual_log",
+    "same_format_median_vs_usual_log",
+    "target_dur_vs_same_format_log",
+    "same_format_mean_vs_usual_log",
+    "ratio_last_5_mean",
+    "same_format_median_last10_vs_usual_log",
+    "views_slope_10",
+    "duration_ratio_log",
+    "same_format_y_median_all",
+    "same_format_y_mean_5",
+    "same_format_last_vs_usual_log",
+    "same_format_y_mean_all",
+    "gap_ratio_last_vs_med",
+    "other_format_y_mean_5",
+    "short_count_log1p",
+    "ratio_last_30_mean",
+    "hist_range_log",
+    "ratio_last_10_min",
+    "ratio_last_3_mean",
+    "format_median_diff_log",
+    "same_format_y_lag_1",
+    "posts_last_365d"
+  ],
+  "conformal_q_hat": 0.1323173649978261,
+  "prediction_shrinkage": 0.9,
+  "train_cutoff": "2026-07-01T00:00:00+00:00",
+  "tune_cutoff": "2026-09-15T00:00:00+00:00",
+  "data_collected_at_note": "Static crawl snapshot collected 2026-12-23 13:18:18.073913+00:00 to 2026-12-23 15:53:37.948020+00:00. followers and views are crawl-time snapshots (potential leakage flagged for judges); target-post likes are never used.",
+  "creator_id_range": "C001..C134",
+  "slices": [
+    {
+      "slice": "seen_test",
+      "n": 3265,
+      "n_creators": 101,
+      "model": {
+        "mae_y": 0.8345,
+        "avg_pinball_cal": 0.2716,
+        "avg_pinball_raw": 0.2727,
+        "pinball_q10": 0.1831,
+        "pinball_q50": 0.4173,
+        "pinball_q90": 0.2144,
+        "raw_coverage_80": 0.7485,
+        "calibrated_coverage_80": 0.7991,
+        "median_log_width": 2.6157,
+        "spearman_y": 0.348,
+        "spearman_views": 0.8435,
+        "median_abs_pct_err": 0.5765
+      },
+      "baseline_usual_y0": {
+        "mae_y": 0.9136,
+        "spearman_views": 0.8133,
+        "median_abs_pct_err": 0.6118
+      },
+      "baseline_last3_mean": {
+        "mae_y": 1.075,
+        "spearman_views": 0.7781,
+        "median_abs_pct_err": 0.7218
+      }
+    },
+    {
+      "slice": "unseen_test (same window)",
+      "n": 401,
+      "n_creators": 18,
+      "model": {
+        "mae_y": 0.8811,
+        "avg_pinball_cal": 0.2873,
+        "avg_pinball_raw": 0.2887,
+        "pinball_q10": 0.177,
+        "pinball_q50": 0.4405,
+        "pinball_q90": 0.2442,
+        "raw_coverage_80": 0.7456,
+        "calibrated_coverage_80": 0.7855,
+        "median_log_width": 2.6209,
+        "spearman_y": 0.4986,
+        "spearman_views": 0.7873,
+        "median_abs_pct_err": 0.5749
+      },
+      "baseline_usual_y0": {
+        "mae_y": 1.052,
+        "spearman_views": 0.7196,
+        "median_abs_pct_err": 0.6623
+      },
+      "baseline_last3_mean": {
+        "mae_y": 1.2848,
+        "spearman_views": 0.5943,
+        "median_abs_pct_err": 0.837
+      }
+    },
+    {
+      "slice": "unseen_all (all dates)",
+      "n": 2989,
+      "n_creators": 20,
+      "model": {
+        "mae_y": 0.8479,
+        "avg_pinball_cal": 0.2772,
+        "avg_pinball_raw": 0.2789,
+        "pinball_q10": 0.1823,
+        "pinball_q50": 0.424,
+        "pinball_q90": 0.2254,
+        "raw_coverage_80": 0.7357,
+        "calibrated_coverage_80": 0.7876,
+        "median_log_width": 2.5443,
+        "spearman_y": 0.3672,
+        "spearman_views": 0.8883,
+        "median_abs_pct_err": 0.5713
+      },
+      "baseline_usual_y0": {
+        "mae_y": 0.945,
+        "spearman_views": 0.8622,
+        "median_abs_pct_err": 0.6148
+      },
+      "baseline_last3_mean": {
+        "mae_y": 1.1422,
+        "spearman_views": 0.8142,
+        "median_abs_pct_err": 0.7274
+      }
+    }
+  ]
+}

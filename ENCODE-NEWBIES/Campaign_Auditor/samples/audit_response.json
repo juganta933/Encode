@@ -1,0 +1,12 @@
+{
+  "agent": "campaign_auditor",
+  "schema_version": "1.0",
+  "model_version": "audit-1",
+  "creator_id": "C001",
+  "as_of_date": "2019-07-07",
+  "trust_score": null,
+  "fit_score": 0.6264237089489282,
+  "status": "ok",
+  "flags": [],
+  "excluded_content_found": []
+}

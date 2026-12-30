@@ -1,0 +1,14 @@
+{
+  "view_z_threshold": 3.5,
+  "gap_ratio_threshold": 3.0,
+  "penalties": {
+    "view_spike": 0.15,
+    "like_ratio_drop": 0.15,
+    "isolation_forest_anomaly": 0.10,
+    "engagement_pattern": 0.05,
+    "posting_gap": 0.20,
+    "recent_posting_gap": 0.15,
+    "topic_switch": 0.10
+  },
+  "note": "Default calibrated values; rerun training/calibrate_scores.py to tune on data."
+}

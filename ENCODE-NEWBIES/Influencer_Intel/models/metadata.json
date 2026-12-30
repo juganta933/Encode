@@ -1,0 +1,107 @@
+{
+  "model_version": "intel-q-4",
+  "schema_version": "1.0",
+  "algorithm": "lightgbm_quantile",
+  "feature_names": [
+    "same_format_median_last20_vs_usual_log",
+    "same_format_median_last5_vs_usual_log",
+    "same_format_logmean_last10_vs_usual_log",
+    "same_format_median_smoothed_vs_usual_log",
+    "same_format_logmean_vs_usual_log",
+    "same_format_median_vs_usual_log",
+    "target_dur_vs_same_format_log",
+    "same_format_mean_vs_usual_log",
+    "ratio_last_5_mean",
+    "same_format_median_last10_vs_usual_log",
+    "views_slope_10",
+    "duration_ratio_log",
+    "same_format_y_median_all",
+    "same_format_y_mean_5",
+    "same_format_last_vs_usual_log",
+    "same_format_y_mean_all",
+    "gap_ratio_last_vs_med",
+    "other_format_y_mean_5",
+    "short_count_log1p",
+    "ratio_last_30_mean",
+    "hist_range_log",
+    "ratio_last_10_min",
+    "ratio_last_3_mean",
+    "format_median_diff_log",
+    "same_format_y_lag_1",
+    "posts_last_365d"
+  ],
+  "feature_mode": "no_content",
+  "seed": 42,
+  "interval": 0.8,
+  "conformal_q_hat": 0.1323173649978261,
+  "prediction_shrinkage": 0.9,
+  "min_history_posts": 1,
+  "usual_window": 10,
+  "train_cutoff": "2026-07-01T00:00:00+00:00",
+  "tune_cutoff": "2026-09-15T00:00:00+00:00",
+  "training_config": {
+    "algorithm": "lightgbm_quantile",
+    "params": {
+      "n_estimators": 400,
+      "learning_rate": 0.02,
+      "num_leaves": 7,
+      "max_depth": 4,
+      "min_child_samples": 100,
+      "subsample": 0.8,
+      "colsample_bytree": 0.6,
+      "reg_lambda": 10.0
+    },
+    "random_state": 42,
+    "min_relative_improvement_for_title_stats": 0.01,
+    "selection_note": "Kept no_content over with_title_stats: title stats improved calibrated tune pinball by only 0.03% (< 1% threshold), so title availability skew is avoided."
+  },
+  "data_collected_at_note": "Static crawl snapshot collected 2026-12-23 13:18:18.073913+00:00 to 2026-12-23 15:53:37.948020+00:00. followers and views are crawl-time snapshots (potential leakage flagged for judges); target-post likes are never used.",
+  "models": {
+    "q10": "intel_q10.onnx",
+    "q50": "intel_q50.onnx",
+    "q90": "intel_q90.onnx"
+  },
+  "metrics_summary": {
+    "selected": {
+      "feature_mode": "no_content",
+      "n_features": 26,
+      "prediction_shrinkage": 0.9,
+      "tune_mae_y": 0.81227,
+      "tune_raw_pinball": 0.26641,
+      "tune_cal_pinball": 0.26523,
+      "tune_raw_coverage": 0.7458,
+      "tune_cal_coverage": 0.8005,
+      "conformal_q_hat": 0.132317,
+      "tune_spearman_y": 0.3332
+    },
+    "all_variants": [
+      {
+        "feature_mode": "no_content",
+        "n_features": 26,
+        "prediction_shrinkage": 0.9,
+        "tune_mae_y": 0.81227,
+        "tune_raw_pinball": 0.26641,
+        "tune_cal_pinball": 0.26523,
+        "tune_raw_coverage": 0.7458,
+        "tune_cal_coverage": 0.8005,
+        "conformal_q_hat": 0.132317,
+        "tune_spearman_y": 0.3332
+      },
+      {
+        "feature_mode": "with_title_stats",
+        "n_features": 32,
+        "prediction_shrinkage": 0.9,
+        "tune_mae_y": 0.8123,
+        "tune_raw_pinball": 0.26619,
+        "tune_cal_pinball": 0.26514,
+        "tune_raw_coverage": 0.7488,
+        "tune_cal_coverage": 0.8005,
+        "conformal_q_hat": 0.124303,
+        "tune_spearman_y": 0.3342
+      }
+    ],
+    "train_rows": 13374,
+    "tune_rows": 3037,
+    "selection_note": "Kept no_content over with_title_stats: title stats improved calibrated tune pinball by only 0.03% (< 1% threshold), so title availability skew is avoided."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "threshold": 0.85,
+  "n_creators": 40,
+  "n_faulted": 15,
+  "precision": 0.375,
+  "recall": 1.0,
+  "f1": 0.5454545454545454,
+  "hits@10_full_auditor": 5,
+  "hits@10_random_mean": 3.69
+}

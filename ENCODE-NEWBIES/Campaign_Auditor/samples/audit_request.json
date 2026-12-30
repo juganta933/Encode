@@ -1,0 +1,28 @@
+{
+  "as_of_date": "2019-07-07",
+  "creator_id": "C001",
+  "past_posts": [
+    {
+      "post_id": "P101",
+      "post_date": "2019-06-20",
+      "title": "My summer sunscreen routine",
+      "description": "My daily skincare and sunscreen routine.",
+      "tags": ["skincare", "beauty"],
+      "views": 22000,
+      "likes": 1500
+    },
+    {
+      "post_id": "P102",
+      "post_date": "2019-06-25",
+      "title": "Night skincare for oily skin",
+      "description": "My nighttime skincare routine.",
+      "tags": ["skincare"],
+      "views": 18000,
+      "likes": 1200
+    }
+  ],
+  "brief": {
+    "topics": ["skincare", "beauty"],
+    "avoid": ["medical claims"]
+  }
+}
