@@ -3,10 +3,10 @@
 > **UDGAM 27 · EnCode (Code to Innovate) × Live2.ai Problem Statement**  
 > An AI-native budget ledger and co-pilot that turns a plain-English campaign brief and a fixed rupee budget into an auditable, optimized creator spending plan.
 
-- **Live Web App (Vercel):** `[LIVE_APP_URL]`
-- **Backend API (Render):** `[BACKEND_API_URL]`
-- **GitHub Repository:** `[GITHUB_REPO_URL]`
-- **2-Minute Demo Video:** `[DEMO_VIDEO_URL]`
+- **Live Web App (Vercel):** https://encode-sepia.vercel.app/
+- **Backend API (Render):** https://spenditright-backend.onrender.com/
+- **GitHub Repository:** https://spenditright-backend.onrender.com/
+- **2-Minute Demo Video:** https://drive.google.com/file/d/1beHzFvF8vANYWyPWsP05x-d7TyfF14a-/view?usp=sharing
 
 
 ---
