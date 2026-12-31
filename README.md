@@ -5,8 +5,9 @@
 
 - **Live Web App (Vercel):** https://encode-sepia.vercel.app/
 - **Backend API (Render):** https://spenditright-backend.onrender.com/
-- **GitHub Repository:** https://spenditright-backend.onrender.com/
+- **GitHub Repository:** https://github.com/juganta933/Encode
 - **2-Minute Demo Video:** https://drive.google.com/file/d/1beHzFvF8vANYWyPWsP05x-d7TyfF14a-/view?usp=sharing
+- **5-Page PDF Report:** https://drive.google.com/file/d/1Um48mVeyxAjKT0PZA8Lr5Ncbd5FPn1m3/view?usp=drive_link
 
 
 ---
