@@ -42,6 +42,17 @@ app.use(
 app.use(express.json({ limit: '10mb' }));
 
 app.get('/api/health', (_req, res) => {
+  // Fire-and-forget wake-up pings for sleeping remote agents
+  for (const agentUrl of [process.env.AGENT_TREND_URL, process.env.AGENT_AUDITOR_URL]) {
+    if (agentUrl?.trim()) {
+      try {
+        const healthUrl = new URL('/health', agentUrl.trim()).toString();
+        fetch(healthUrl).catch(() => {});
+      } catch {
+        // ignore invalid URL
+      }
+    }
+  }
   res.json({
     ok: true,
     database: isDbConnected() ? 'mongodb' : 'memory',
